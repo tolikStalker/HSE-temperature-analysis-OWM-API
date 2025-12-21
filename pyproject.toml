@@ -1,0 +1,20 @@
+[project]
+name = "hse-temperature-analysis"
+version = "0.1.0"
+description = "Temperature data analysis and current temperature monitoring through OWM API"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "httpx>=0.28.1",
+    "numpy>=2.2.6",
+    "pandas>=2.3.3",
+    "plotly>=6.5.0",
+    "requests>=2.32.5",
+    "streamlit>=1.52.2",
+    "httpx>=0.28.1",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.12.0",
+]
