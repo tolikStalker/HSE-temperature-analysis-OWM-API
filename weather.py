@@ -16,6 +16,7 @@ def get_current_temp(city, api_key):
             return {
                 "success": False,
                 "error": data.get("message", "Unknown error"),
+                "code": cod,
                 "temp": None,
             }
 
@@ -23,7 +24,12 @@ def get_current_temp(city, api_key):
         return {"success": True, "temp": temp, "error": None}
 
     except Exception as e:
-        return {"success": False, "error": str(e) or "Unknown Error", "temp": None}
+        return {
+            "success": False,
+            "error": str(e) or "Unknown Error",
+            "code": None,
+            "temp": None,
+        }
 
 
 async def get_current_temp_async(city, api_key):
@@ -35,6 +41,7 @@ async def get_current_temp_async(city, api_key):
     во время ожидания ответа от сервера.
     3. Для одного запроса выигрыш во времени незаметен. Но если запрашивать погоду для 10 городов
     одновременно, async будет быстрее.
+    ВЫВОД: ответ от сервера приходит очень быстро, поэтому асинхронность не приносит выигрыша.
     """
     url = "https://api.openweathermap.org/data/2.5/weather"
     params = {"q": city, "appid": api_key.strip(), "units": "metric"}
@@ -49,6 +56,7 @@ async def get_current_temp_async(city, api_key):
             return {
                 "success": False,
                 "error": data.get("message", "Unknown error"),
+                "code": cod,
                 "temp": None,
             }
 
@@ -56,4 +64,9 @@ async def get_current_temp_async(city, api_key):
         return {"success": True, "temp": temp, "error": None}
 
     except Exception as e:
-        return {"success": False, "error": str(e) or "Unknown Error", "temp": None}
+        return {
+            "success": False,
+            "error": str(e) or "Unknown Error",
+            "code": None,
+            "temp": None,
+        }

@@ -148,8 +148,13 @@ else:
     result = get_weather_cached(city, api_key, req_type)
 
     if not result["success"]:
-        if "401" in str(result.get("error", "")):
-            st.error("Ошибка 401: Неверный API ключ")
+        if result.get("code") == "401":
+            st.error(
+                {
+                    "cod": 401,
+                    "message": "Invalid API key. Please see https://openweathermap.org/faq#error401 for more info.",
+                }
+            )
         else:
             st.error(f"Ошибка API: {result['error']}")
     else:
